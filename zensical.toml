@@ -1,0 +1,51 @@
+[project]
+site_name = "STT Benchmark Suite"
+site_description = "Human vs. screen reader speech-to-text benchmarking with WER, phoneme deltas, WPM sweeps, and local LLM analysis."
+site_url = "https://<your-github-username>.github.io/stt_benchmark/"
+repo_url = "https://github.com/<your-github-username>/stt_benchmark"
+repo_name = "stt_benchmark"
+
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+    { "Home" = "index.md" },
+    { "Getting Started" = "getting-started.md" },
+    { "2-Min Phonetic Script" = "phonetic-script.md" },
+    { "Methodology" = "methodology.md" },
+    { "User Guides" = [
+        { "Human vs. Synthesized" = "guides/human-vs-synth.md" },
+        { "Speech Rate Sweep (WPM)" = "guides/rate-sweep.md" },
+        { "Local LLM Phoneme Analysis" = "guides/local-llm.md" },
+        { "Exporting Reports & Charts" = "guides/exports.md" },
+    ] },
+    { "Reference" = [
+        { "Architecture" = "reference/architecture.md" },
+        { "Troubleshooting" = "reference/troubleshooting.md" },
+    ] },
+]
+
+[project.theme]
+name = "zensical"
+custom_dir = "docs/overrides"
+
+[[project.theme.palette]]
+scheme = "latte"
+primary = "blue"
+accent = "mauve"
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[project.extra]
+css = ["stylesheets/catppuccin-latte.css"]
+
+[project.markdown_extensions]
+admonition = {}
+tables = {}
+toc = { permalink = true }
+pymdownx.details = {}
+pymdownx.superfences = { custom_fences = [
+    { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+] }

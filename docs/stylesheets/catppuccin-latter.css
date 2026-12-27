@@ -1,0 +1,24 @@
+:root {
+  --ctp-mauve: #8839ef;
+  --ctp-blue: #1e66f5;
+  --ctp-teal: #179299;
+  --ctp-green: #40a02b;
+  --ctp-red: #d20f39;
+  --ctp-text: #4c4f69;
+  --ctp-base: #eff1f5;
+  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #dce0e8;
+  --ctp-surface0: #ccd0da;
+}
+
+.md-typeset pre > code {
+  background-color: var(--ctp-crust);
+  color: var(--ctp-text);
+}
+
+.md-typeset .mermaid {
+  background-color: var(--ctp-mantle);
+  border: 1px solid var(--ctp-surface0);
+  border-radius: 6px;
+  padding: 1rem;
+}

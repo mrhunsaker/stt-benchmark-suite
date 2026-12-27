@@ -1,0 +1,27 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Build & distribution
+build/
+dist/
+*.whl
+
+# Virtual environments & UV
+.venv/
+venv/
+ENV/
+.uv/
+
+# Exports & local runs
+exports/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
