@@ -173,11 +173,16 @@ def build_ui():
         render_results()
         tabs.value = tab_results
 
+_ALREADY_RUNNING = False
 
 def main() -> None:
+    global _ALREADY_RUNNING
+    if _ALREADY_RUNNING:
+        return
+    _ALREADY_RUNNING = True
     port = int(os.getenv("STT_BENCHMARK_PORT", "9876"))
     build_ui()
-    ui.run(title="STT Benchmark Suite", port=port, reload=False)
+    ui.run(title="STT Benchmark Suite", port=9876, reload=False)
 
 
 if __name__ == "__main__":
