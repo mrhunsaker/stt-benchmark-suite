@@ -1,9 +1,9 @@
-import re
 import json
+import re
+from collections import Counter
 import httpx
 import jiwer
 import pandas as pd
-from collections import Counter
 
 try:
     import pronouncing
@@ -13,7 +13,6 @@ except ImportError:
 
 
 def normalize_text(text: str) -> str:
-    """Standard STT normalization: lowercase, strip punctuation, collapse whitespace."""
     if not text:
         return ""
     text = text.lower()
@@ -23,7 +22,6 @@ def normalize_text(text: str) -> str:
 
 
 def get_phonemes(word: str) -> list[str]:
-    """Return ARPAbet phonemes without stress digits for a word."""
     if not HAS_PRONOUNCING:
         return []
     phones = pronouncing.phones_for_word(word.lower())
@@ -33,7 +31,6 @@ def get_phonemes(word: str) -> list[str]:
 
 
 def evaluate_transcript(ground_truth: str, hypothesis: str) -> dict:
-    """Calculate WER, S/D/I/H counts, and word-level error pairs."""
     ref = normalize_text(ground_truth)
     hyp = normalize_text(hypothesis)
 
@@ -78,10 +75,6 @@ def evaluate_transcript(ground_truth: str, hypothesis: str) -> dict:
 
 
 def analyze_runs(runs: list[dict], ground_truth: str) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """
-    Analyze any number of runs.
-    Each run dict has: id, model, channel ('Human' | 'Synthesized'), voice, speed_wpm, transcript.
-    """
     rows = []
     all_errors = []
     human_phonemes = Counter()
@@ -120,7 +113,6 @@ def analyze_runs(runs: list[dict], ground_truth: str) -> tuple[pd.DataFrame, pd.
     summary_df = pd.DataFrame(rows)
     errors_df = pd.DataFrame(all_errors)
 
-    # Calculate Human vs. Synthesized Deltas per Model
     deltas = []
     if not summary_df.empty:
         for model, group in summary_df.groupby("Model"):
@@ -152,10 +144,6 @@ async def run_local_llm_analysis(
     errors_df: pd.DataFrame,
     phoneme_meta: dict,
 ) -> str:
-    """
-    Calls a local LLM (Ollama /api/chat or OpenAI-compatible /v1/chat/completions)
-    to analyze phoneme-level patterns between human and synthesized speech.
-    """
     human_errs = errors_df[errors_df["Channel"] == "Human"].head(40).to_dict("records") if not errors_df.empty else []
     synth_errs = errors_df[errors_df["Channel"] == "Synthesized"].head(40).to_dict("records") if not errors_df.empty else []
 
@@ -169,36 +157,18 @@ TOP ERROR-PRONE PHONEMES (ARPAbet, from CMU dict):
 - Human Speech: {phoneme_meta.get('human_phonemes', [])}
 - Synthesized Speech: {phoneme_meta.get('synth_phonemes', [])}
 
-SAMPLE HUMAN TRANSCRIPTION ERRORS (Expected -> Transcribed):
+SAMPLE HUMAN TRANSCRIPTION ERRORS:
 {json.dumps(human_errs, indent=2)}
 
-SAMPLE SYNTHESIZED TRANSCRIPTION ERRORS (Expected -> Transcribed):
+SAMPLE SYNTHESIZED TRANSCRIPTION ERRORS:
 {json.dumps(synth_errs, indent=2)}
-
-Please provide:
-1. A concise executive summary comparing Human vs. Synthesized performance (and any speech rate trends if multiple speeds are present).
-2. Specific phonemes, consonant clusters, fricatives, vowels, or acronyms that caused higher error rates in HUMAN speech vs. SYNTHESIZED speech (and vice versa).
-3. Why those specific errors occur acoustically (e.g., formant transitions, coarticulation, rapid speech compression at high WPM, robotic prosody).
-4. Actionable recommendations for which TTS voice/rate and STT engine pairings work best.
 """
 
     async with httpx.AsyncClient(timeout=120.0) as client:
-        # Support both Ollama (/api/chat) and OpenAI-compatible endpoints (/v1/chat/completions)
         if "/api/chat" in endpoint_url:
-            payload = {
-                "model": model_name,
-                "messages": [{"role": "user", "content": prompt}],
-                "stream": False,
-            }
-            resp = await client.post(endpoint_url, json=payload)
+            resp = await client.post(endpoint_url, json={"model": model_name, "messages": [{"role": "user", "content": prompt}], "stream": False})
             resp.raise_for_status()
             return resp.json()["message"]["content"]
-        else:
-            payload = {
-                "model": model_name,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.2,
-            }
-            resp = await client.post(endpoint_url, json=payload)
-            resp.raise_for_status()
-            return resp.json()["choices"][0]["message"]["content"]
+        resp = await client.post(endpoint_url, json={"model": model_name, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2})
+        resp.raise_for_status()
+        return resp.json()["choices"][0]["message"]["content"]

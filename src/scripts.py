@@ -1,7 +1,7 @@
 PHONETIC_SCRIPT_TITLE = "2-Minute US English Phonetically Balanced Benchmark (~295 words)"
 
 PHONETIC_SCRIPT_TEXT = """
-The quick brown fox jumps over the lazy dog, yet true speech recognition requires far more than simple clichés. Today, engineers measure how clearly both human speakers and synthetic voices articulate every vowel, consonant, and subtle shift in tone.
+The quick brown fox jumps over the lazy dog, yet true speech recognition requires far more than simple cliches. Today, engineers measure how clearly both human speakers and synthetic voices articulate every vowel, consonant, and subtle shift in tone.
 
 Think about a busy Thursday morning in Chicago. Around seven thirty, a cheerful technician adjusts the azure lighting inside a quiet studio while checking a vintage measuring gauge. Beyond the frosted glass window, a freight train rumbles past, carrying shiny steel coils, wooden crates, and fresh cherries bound for distant markets.
 
