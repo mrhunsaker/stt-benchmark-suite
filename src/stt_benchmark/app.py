@@ -74,6 +74,7 @@ def style_latte_chart(fig):
     return fig
 
 
+@ui.page("/")
 def build_ui():
     ui.add_head_html(CATPPUCCIN_LATTE_CSS)
     ui.colors(
@@ -173,16 +174,10 @@ def build_ui():
         render_results()
         tabs.value = tab_results
 
-_ALREADY_RUNNING = False
-
 def main() -> None:
-    global _ALREADY_RUNNING
-    if _ALREADY_RUNNING:
-        return
-    _ALREADY_RUNNING = True
+    """Start the NiceGUI server."""
     port = int(os.getenv("STT_BENCHMARK_PORT", "9876"))
-    build_ui()
-    ui.run(title="STT Benchmark Suite", port=9876, reload=False)
+    ui.run(title="STT Benchmark Suite", port=port, reload=False)
 
 
 if __name__ == "__main__":
