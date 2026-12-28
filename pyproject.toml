@@ -28,6 +28,8 @@ rocm = [
 ]
 
 [project.scripts]
+# Keep the underscore alias for existing installations; document the hyphenated CLI.
+stt-benchmark = "stt_benchmark.app:main"
 stt_benchmark = "stt_benchmark.app:main"
 
 [build-system]
